@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="福岡市の〇〇整体院。デスクワークによる肩こりのお悩みを、国家資格保有者が丁寧にサポートします。夜21時まで営業・駅徒歩3分。">
+  <meta name="theme-color" content="#2A9D8F">
+  <title>〇〇整体院｜福岡市の肩こりケア</title>
+  <style>
+    :root {
+      --main: #2A9D8F;
+      --main-dark: #20796f;
+      --accent: #F4A261;
+      --ink: #263633;
+      --muted: #657571;
+      --pale: #eef8f6;
+      --line: #dce9e6;
+      --white: #fff;
+      --shadow: 0 12px 34px rgba(32, 82, 74, .10);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+        "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+      letter-spacing: .02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .container { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 82px 0; }
+    .section--soft { background: var(--pale); }
+    .eyebrow {
+      display: inline-block; margin: 0 0 10px; color: var(--main-dark);
+      font-size: .82rem; font-weight: 800; letter-spacing: .12em;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 { margin-bottom: 14px; font-size: clamp(1.65rem, 4vw, 2.25rem); line-height: 1.45; }
+    .section-lead { max-width: 680px; margin: 0 auto 38px; color: var(--muted); }
+    .section-head { margin-bottom: 38px; text-align: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 12px 24px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #382719; font-weight: 800;
+      box-shadow: 0 7px 18px rgba(244, 162, 97, .25);
+      transition: transform .2s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .btn--line { background: #06c755; color: white; box-shadow: 0 7px 18px rgba(6, 199, 85, .18); }
+    .btn--outline { background: transparent; color: var(--main-dark); border: 1px solid var(--main); box-shadow: none; }
+    .placeholder {
+      display: grid; place-items: center; min-height: 220px; padding: 24px;
+      border: 2px dashed #b8c7c3; border-radius: var(--radius);
+      background: #e8edeb; color: #66736f; text-align: center; font-weight: 700;
+    }
+    .placeholder small { display: block; margin-top: 6px; font-weight: 500; font-size: .82rem; }
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.95);
+      border-bottom: 1px solid rgba(220,233,230,.8); backdrop-filter: blur(12px);
+    }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .logo { color: var(--main-dark); font-size: 1.2rem; font-weight: 900; line-height: 1.2; }
+    .logo span { display: block; margin-top: 4px; color: var(--muted); font-size: .65rem; font-weight: 600; letter-spacing: .08em; }
+    .nav { display: flex; align-items: center; gap: 20px; font-size: .88rem; font-weight: 700; }
+    .nav a:not(.btn):hover { color: var(--main); }
+    .header-cta { min-height: 44px; padding: 8px 18px; font-size: .88rem; }
+    /* Hero */
+    .hero {
+      overflow: hidden; padding: 64px 0 72px;
+      background: radial-gradient(circle at 85% 15%, #d9f1ec 0, transparent 30%), linear-gradient(120deg, #f4fbf9, #fff 65%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 44px; }
+    .hero h1 { margin-bottom: 18px; font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.35; letter-spacing: .01em; }
+    .hero h1 em { color: var(--main-dark); font-style: normal; background: linear-gradient(transparent 65%, #c8ebe4 65%); }
+    .hero-copy { max-width: 570px; color: var(--muted); font-size: 1.03rem; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 28px; padding: 0; list-style: none; }
+    .hero-points li { padding: 6px 12px; border: 1px solid #cde6e0; border-radius: 99px; background: white; color: var(--main-dark); font-size: .82rem; font-weight: 800; }
+    .hero-note { margin: 12px 0 0; color: var(--muted); font-size: .76rem; }
+    .hero-visual .placeholder { min-height: 390px; }
+    /* Cards */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      padding: 26px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: white; box-shadow: var(--shadow);
+    }
+    .card-number {
+      display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 15px;
+      border-radius: 50%; background: #dff2ed; color: var(--main-dark); font-weight: 900;
+    }
+    .card h3 { margin-bottom: 9px; font-size: 1.12rem; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+    .worry-card { border-top: 4px solid var(--accent); }
+    .reason-card { text-align: center; }
+    .reason-card .card-number { margin-inline: auto; }
+    /* Flow */
+    .flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+    .flow-item { position: relative; padding: 24px 18px; border-radius: var(--radius); background: white; border: 1px solid var(--line); }
+    .flow-item::before { counter-increment: step; content: "STEP 0" counter(step); display: block; margin-bottom: 12px; color: var(--main); font-size: .78rem; font-weight: 900; letter-spacing: .08em; }
+    .flow-item h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .flow-item p { margin: 0; color: var(--muted); font-size: .88rem; }
+    /* Price */
+    .price-panel { max-width: 760px; margin: auto; padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: var(--shadow); }
+    .price-row { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .price-row:last-of-type { border-bottom: 0; }
+    .price-row strong { color: var(--main-dark); white-space: nowrap; }
+    .price-note { margin: 18px 0 0; color: var(--muted); font-size: .82rem; }
+    .tag { display: inline-block; margin-left: 7px; padding: 2px 8px; border-radius: 99px; background: #fff0e3; color: #99551d; font-size: .72rem; font-weight: 800; vertical-align: middle; }
+    /* FAQ */
+    .faq-list { max-width: 800px; margin: auto; }
+    details { padding: 20px 22px; border-bottom: 1px solid var(--line); background: white; }
+    details:first-child { border-radius: 14px 14px 0 0; }
+    details:last-child { border-radius: 0 0 14px 14px; }
+    summary { cursor: pointer; font-weight: 800; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "Q"; display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 12px; border-radius: 50%; background: var(--main); color: white; }
+    .faq-answer { margin: 14px 0 0 40px; color: var(--muted); font-size: .92rem; }
+    /* Access */
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .access-info { padding: 26px; border-radius: var(--radius); background: var(--pale); }
+    .access-info dl { display: grid; grid-template-columns: 100px 1fr; gap: 10px 14px; margin: 0; font-size: .92rem; }
+    .access-info dt { color: var(--main-dark); font-weight: 800; }
+    .access-info dd { margin: 0; }
+    .map-placeholder { min-height: 300px; }
+    .final-cta { padding: 58px 20px; background: var(--main); color: white; text-align: center; }
+    .final-cta h2 { margin-bottom: 10px; }
+    .final-cta p { margin-bottom: 22px; color: #e6f5f2; }
+    /* Footer */
+    footer { padding: 28px 0; background: #203c37; color: #e4efec; text-align: center; font-size: .8rem; }
+    footer p { margin: 4px 0; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 12px 0; }
+    .mobile-cta { display: none; }
+    @media (max-width: 820px) {
+      .nav { gap: 12px; font-size: .78rem; }
+      .nav a:nth-child(2), .nav a:nth-child(3), .nav a:nth-child(4) { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-visual .placeholder { min-height: 260px; }
+      .cards-3 { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: repeat(2, 1fr); }
+      .access-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 32px, 1100px); }
+      .section { padding: 60px 0; }
+      .header-inner { min-height: 66px; }
+      .logo { font-size: 1.05rem; }
+      .header-cta { min-height: 40px; padding: 7px 13px; font-size: .78rem; }
+      .hero { padding: 48px 0 56px; }
+      .hero h1 { font-size: 2.05rem; }
+      .hero-copy { font-size: .94rem; }
+      .hero .btn { width: 100%; }
+      .flow-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .flow-item { padding: 18px 14px; }
+      .price-panel { padding: 20px; }
+      .price-row { font-size: .9rem; }
+      .access-info dl { grid-template-columns: 82px 1fr; font-size: .86rem; }
+      .mobile-cta {
+        position: fixed; z-index: 20; right: 12px; bottom: 12px; left: 12px;
+        display: flex; justify-content: center; padding: 5px;
+        border-radius: 999px; background: rgba(255,255,255,.92);
+        box-shadow: 0 4px 22px rgba(0,0,0,.16); backdrop-filter: blur(10px);
+      }
+      .mobile-cta .btn { width: 100%; min-height: 48px; }
+      footer { padding-bottom: 84px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="〇〇整体院 ホーム">〇〇整体院<span>福岡市の肩こりケア</span></a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#worries">お悩み</a>
+        <a href="#reasons">選ばれる理由</a>
+        <a href="#price">料金</a>
+        <a href="#access">アクセス</a>
+        <a class="btn btn--line header-cta" href="https://line.me/" target="_blank" rel="noopener">LINEで初回予約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">FUKUOKA / BODY CARE</p>
+          <h1>デスクワークでつらい肩に、<br><em>自分をいたわる時間</em>を。</h1>
+          <p class="hero-copy">長時間のパソコン作業や同じ姿勢で、肩まわりが気になっていませんか？ 〇〇整体院では、お話を伺いながら一人ひとりの状態に合わせた施術をご提案します。</p>
+          <ul class="hero-points">
+            <li>国家資格保有者が施術〔要確認〕</li>
+            <li>夜21時まで営業〔要確認〕</li>
+            <li>駅から徒歩3分〔要確認〕</li>
+          </ul>
+          <a class="btn btn--line" href="https://line.me/" target="_blank" rel="noopener">LINEで初回予約・相談する →</a>
+          <p class="hero-note">※予約用LINEのURL・受付方法は公開前に設定してください。</p>
+        </div>
+        <div class="hero-visual">
+          <div class="placeholder">メインビジュアル<br>施術者と来院者が安心して話している写真<small>推奨：明るく清潔な施術スペース／横長写真</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="worries">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">YOUR CONCERNS</p>
+          <h2>こんなお悩みありませんか？</h2>
+          <p class="section-lead">毎日の仕事の中で、こんなことが気になっていませんか？</p>
+        </div>
+        <div class="cards-3">
+          <article class="card worry-card"><div class="card-number">01</div><h3>夕方になると肩が重い</h3><p>パソコンに向かう時間が長く、仕事の終わりには肩まわりがつらく感じる。</p></article>
+          <article class="card worry-card"><div class="card-number">02</div><h3>首や肩がこわばる</h3><p>気づくと同じ姿勢が続いていて、首から肩にかけてスッキリしない。</p></article>
+          <article class="card worry-card"><div class="card-number">03</div><h3>休んでも疲れが気になる</h3><p>休日も仕事の疲れを引きずりがち。自分の身体をケアする時間が取れていない。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="reasons">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">WHY CHOOSE US</p>
+          <h2>〇〇整体院が選ばれる3つの理由</h2>
+          <p class="section-lead">初めての方にも安心してご相談いただけるよう、丁寧な対応を大切にしています。</p>
+        </div>
+        <div class="cards-3">
+          <article class="card reason-card"><div class="card-number">01</div><h3>国家資格保有者が対応</h3><p>資格名・保有者情報〔要確認〕。身体の状態やお悩みを伺い、わかりやすく説明したうえで施術を行います。</p></article>
+          <article class="card reason-card"><div class="card-number">02</div><h3>夜21時まで営業</h3><p>仕事帰りにも立ち寄りやすい営業時間。最終受付時刻・定休日は〔要確認〕です。</p></article>
+          <article class="card reason-card"><div class="card-number">03</div><h3>駅から徒歩3分</h3><p>駅から通いやすい立地です。最寄り駅・出口・実際の徒歩所要時間は〔要確認〕です。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FIRST VISIT</p>
+          <h2>初回施術の流れ</h2>
+          <p class="section-lead">ご来院から施術後のご案内まで、ひとつずつ丁寧に進めます。</p>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-item"><h3>ご予約・ご来院</h3><p>LINEからご希望の日時をお知らせください。予約確定後、ご来院いただきます。</p></article>
+          <article class="flow-item"><h3>カウンセリング</h3><p>気になることや生活習慣などを伺い、身体の状態を確認します。</p></article>
+          <article class="flow-item"><h3>施術</h3><p>内容をご説明し、ご納得いただいてから状態に合わせて施術します。</p></article>
+          <article class="flow-item"><h3>アフター説明</h3><p>施術後の状態を確認し、日常生活で気をつけたいことなどをご案内します。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="price">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">PRICE</p>
+          <h2>料金のご案内</h2>
+          <p class="section-lead">料金・施術時間・初回特典は、実際のメニューに合わせて公開前にご確認ください。</p>
+        </div>
+        <div class="price-panel">
+          <div class="price-row"><span>初回カウンセリング＋施術</span><strong>〔要確認〕円 <span class="tag">初回</span></strong></div>
+          <div class="price-row"><span>通常施術</span><strong>〔要確認〕円</strong></div>
+          <div class="price-row"><span>施術時間の目安</span><strong>〔要確認〕分</strong></div>
+          <p class="price-note">※表示価格は税込／税別の別を明記してください。追加料金の有無、支払方法、キャンセル規定もご案内ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>初めてでも予約できますか？</summary><p class="faq-answer">もちろんです。まずはLINEからご希望の日時と気になることをお知らせください。予約方法・当日の持ち物などをご案内します。</p></details>
+          <details><summary>どのような服装で行けばいいですか？</summary><p class="faq-answer">動きやすい服装がおすすめです。着替えの貸し出しがある場合は、その内容をここに記載してください。〔要確認〕</p></details>
+          <details><summary>健康保険は使えますか？</summary><p class="faq-answer">保険適用の可否や条件は施術内容・症状等によって異なります。実際の取り扱いを確認のうえ、来院前にお問い合わせください。〔要確認〕</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="access">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ACCESS</p>
+          <h2>アクセス・営業時間</h2>
+        </div>
+        <div class="access-grid">
+          <div class="access-info">
+            <dl>
+              <dt>院名</dt><dd>〇〇整体院</dd>
+              <dt>住所</dt><dd>福岡県福岡市〔住所を入力〕〔要確認〕</dd>
+              <dt>最寄り駅</dt><dd>〔駅名・出口〕から徒歩約3分〔要確認〕</dd>
+              <dt>営業時間</dt><dd>〔営業時間〕〜21:00〔要確認〕</dd>
+              <dt>定休日</dt><dd>〔定休日を入力〕〔要確認〕</dd>
+              <dt>電話番号</dt><dd>〔電話番号を入力〕〔要確認〕</dd>
+            </dl>
+            <p style="margin:20px 0 0"><a class="btn btn--outline" href="https://maps.google.com/" target="_blank" rel="noopener">地図・ルートを確認する</a></p>
+          </div>
+          <div class="placeholder map-placeholder">アクセスマップの画像／地図埋め込み<br><small>正確な住所・入口・近隣の目印がわかる地図を設置</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="eyebrow" style="color:#d8f2ec">BOOK YOUR FIRST VISIT</p>
+        <h2>まずはLINEで、お気軽にご相談ください。</h2>
+        <p>ご希望の日時や気になることをお送りください。</p>
+        <a class="btn" href="https://line.me/" target="_blank" rel="noopener">LINEで初回予約する →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="logo" href="#top" style="color:white">〇〇整体院</a>
+      <div class="footer-links">
+        <a href="#worries">お悩み</a><a href="#reasons">選ばれる理由</a><a href="#price">料金</a><a href="#access">アクセス</a>
+      </div>
+      <p>〒〔郵便番号〕 福岡県福岡市〔住所〕</p>
+      <p>© 〇〇整体院 All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="btn btn--line" href="https://line.me/" target="_blank" rel="noopener">LINEで初回予約する →</a>
+  </div>
+</body>
+</html>
